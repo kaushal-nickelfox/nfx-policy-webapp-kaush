@@ -1,0 +1,178 @@
+📄 Scope of Work (SOW) – Version 2.0
+Project: Bill Reminder & Payment Tracking Application (MVP)
+
+1. Objective
+To design and develop a web-based bill management application that enables users to:
+	•	Track multiple bills across categories 
+	•	Receive configurable reminders before due dates 
+	•	Manage recurring payments efficiently 
+	•	Maintain visibility into paid and upcoming bills 
+
+2. Key Enhancements Based on Clarifications
+Your inputs elevate this from a basic reminder app → to a structured personal bill management system:
+	•	✅ Configurable reminders per bill 
+	•	✅ Recurring monthly bills 
+	•	✅ Variable bill amounts 
+	•	✅ Categorization 
+	•	✅ PDF export 
+	•	✅ Future-ready architecture 
+
+3. In-Scope Features (MVP – Updated)
+
+3.1 Bill Management
+Users can:
+Create Bill
+	•	Bill Name 
+	•	Category (Dropdown: Utilities, Loan, Subscription, Others) 
+	•	Due Date (Day of month) 
+	•	Amount: 
+	•	Fixed OR 
+	•	Editable per cycle 
+	•	Recurring: 
+	•	Monthly (default) 
+	•	Reminder Settings: 
+	•	X days before due date (configurable per bill) 
+Edit Bill
+	•	Modify all attributes 
+Delete Bill
+
+3.2 Recurring Bill Engine
+	•	Bills auto-repeat every month 
+	•	System generates a new instance each cycle 
+	•	Supports: 
+	•	Fixed amount bills (e.g., EMI) 
+	•	Variable amount bills (user updates each cycle) 
+
+3.3 Reminder System
+Trigger Types
+	•	Browser Notifications (primary) 
+	•	Fallback: UI banner alert 
+Behavior
+	•	Reminder starts X days before due date 
+	•	Continues daily until: 
+	•	Bill is marked as Paid OR 
+	•	Due date passes 
+
+3.4 Dashboard
+Main View
+	•	List of all active bills: 
+	•	Bill Name 
+	•	Category 
+	•	Amount 
+	•	Due Date 
+	•	Status 
+Visual Indicators
+	•	🟢 Upcoming 
+	•	🟡 Due Soon (within reminder window) 
+	•	🔴 Overdue 
+
+3.5 Payment Tracking
+	•	Mark bill as Paid for a given cycle 
+	•	Each month treated as a separate instance 
+	•	Paid bills removed from active view 
+
+3.6 Payment History
+	•	Maintain historical records of paid bills 
+	•	Filter options: 
+	•	By month 
+	•	By category 
+
+3.7 PDF Export
+	•	Export payment history as PDF: 
+	•	Monthly summary 
+	•	Includes: 
+	•	Bill name 
+	•	Category 
+	•	Amount 
+	•	Payment date 
+
+3.8 Data Storage
+	•	Local storage (browser-based) 
+	•	No backend dependency in MVP 
+
+4. Out of Scope (MVP)
+	•	Email alerts 
+	•	Auto-fetching bills from email/bank 
+	•	Payment gateway integration 
+	•	Mobile apps 
+	•	Multi-user support 
+	•	Cloud sync 
+	•	Authentication (login/signup) 
+
+5. Phase 1 (Planned Enhancements)
+This is important for architecture alignment 👇
+5.1 User Management
+	•	Google Sign-In 
+	•	Microsoft Sign-In 
+5.2 Cloud Sync
+	•	Backend database 
+	•	Multi-device access 
+5.3 Smart Integrations
+	•	Email parsing for bill detection 
+	•	Bank/API integrations 
+
+6. Functional Flow (Refined)
+	•	User opens app 
+	•	Adds bills with reminder configuration 
+	•	System stores locally 
+	•	Monthly recurrence generates new instances 
+	•	Reminder engine triggers notifications 
+	•	User marks bill as paid 
+	•	Entry moves to history 
+	•	User can export reports (PDF) 
+
+7. Non-Functional Requirements
+Performance
+	•	Load time < 2 seconds 
+	•	Smooth UI interactions 
+Usability
+	•	Minimal input effort 
+	•	Clean, intuitive dashboard 
+Reliability
+	•	Accurate reminder triggering 
+	•	No data loss in local storage 
+Scalability (Forward-Compatible)
+	•	Modular architecture for backend integration 
+
+8. Suggested Technical Architecture
+Frontend
+	•	React / Next.js 
+	•	State Management: Zustand / Redux Toolkit 
+Storage
+	•	LocalStorage (MVP) 
+	•	IndexedDB (preferred for scalability) 
+Reminder Engine
+	•	Browser Notification API 
+	•	Background timers / service workers 
+PDF Export
+	•	Libraries: 
+	•	jsPDF 
+	•	html2canvas 
+
+9. Risks & Mitigations
+Risk
+Impact
+Mitigation
+Browser notification limitations
+Missed alerts
+Add banner fallback
+Local storage data loss
+User frustration
+Suggest export option
+No login → data tied to device
+Limited usability
+Plan Phase 1 sync
+
+10. Success Criteria
+	•	Users can add bills in < 30 seconds 
+	•	Reminders trigger correctly 
+	•	No missed payments due to app failure 
+	•	Clear visibility of upcoming and paid bills 
+
+🧠 BA Insight (Now More Strategic)
+With these enhancements, this is no longer just a reminder app.
+👉 This is evolving into a “Personal Financial Discipline Tool”
+If positioned well:
+	•	It can expand into FinTech-lite product 
+	•	Entry point → habit formation → financial insights → monetization
+
